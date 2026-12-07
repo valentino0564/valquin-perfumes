@@ -77,7 +77,10 @@ function pintarGrilla() {
         ${fotoHTML(p)}
         <span class="etiqueta">${esc(p.genero)}</span>
         ${p.descuento > 0 ? `<span class="dto">-${p.descuento}%</span>` : ''}
-        ${p.destacado ? `<span class="destacado-tag">★ Destacado</span>` : ''}
+        <div class="tags-abajo">
+          ${promoActiva() && p.en_promo !== false ? `<span class="promo-tag">${esc(textoPromo())}</span>` : ''}
+          ${p.destacado ? `<span class="destacado-tag">★ Destacado</span>` : ''}
+        </div>
       </div>
       <div class="card-info">
         ${p.marca ? `<span class="card-marca">${esc(p.marca)}</span>` : ''}
@@ -124,6 +127,7 @@ function abrirHoja(p) {
       <span class="card-ml">${esc([p.genero, p.ml].filter(Boolean).join(' · '))}</span>
       ${p.descripcion ? `<p class="card-desc">${esc(p.descripcion)}</p>` : ''}
       <div class="precios">${preciosHTML(p)}</div>
+      ${promoActiva() && p.en_promo !== false ? `<p class="promo-falta">Entra en la promo ${esc(textoPromo())} ✨</p>` : ''}
       <div class="hoja-botones">
         <button class="btn-agregar" id="hojaAgregar">Agregar al carrito</button>
         <button class="btn-ya" id="hojaYa">Comprar ahora</button>
@@ -187,7 +191,37 @@ function guardarCarrito() { localStorage.setItem(CLAVE_CARRITO, JSON.stringify(c
 
 // Arma los datos de un item a partir del producto actual (precios siempre frescos)
 function itemDe(p) {
-  return { id: p.id, nombre: p.nombre, ml: p.ml, precio: p.precio, final: precioFinal(p), imagen_url: p.imagen_url };
+  return { id: p.id, nombre: p.nombre, ml: p.ml, precio: p.precio, final: precioFinal(p), imagen_url: p.imagen_url, en_promo: p.en_promo !== false };
+}
+
+/* ---------------- Promo "N x $precio" ---------------- */
+function promoActiva() {
+  return !!config.promo_activa && config.promo_cantidad >= 2 && config.promo_precio > 0;
+}
+const textoPromo = () => `${config.promo_cantidad} x ${fmt(config.promo_precio)}`;
+
+// Arma grupos de N unidades de la promo, de las más caras a las más baratas (así el cliente ahorra más).
+// Un grupo solo se cobra al precio de promo si le conviene más que la suma de sus precios.
+function calcularTotales(items) {
+  const subtotal = items.reduce((s, i) => s + i.final * i.cant, 0);
+  const sinDescuentos = items.reduce((s, i) => s + i.precio * i.cant, 0);
+  let promoAhorro = 0, grupos = 0, sueltas = 0;
+  if (promoActiva()) {
+    const N = config.promo_cantidad;
+    const unidades = items.filter((i) => i.en_promo)
+      .flatMap((i) => Array(i.cant).fill(i.final))
+      .sort((a, b) => b - a);
+    for (let k = 0; k + N <= unidades.length; k += N) {
+      const suma = unidades.slice(k, k + N).reduce((s, x) => s + x, 0);
+      if (suma > config.promo_precio) { promoAhorro += suma - config.promo_precio; grupos++; }
+    }
+    sueltas = unidades.length % N;
+  }
+  return {
+    total: subtotal - promoAhorro,
+    ahorro: sinDescuentos - subtotal + promoAhorro,
+    promoAhorro, grupos, sueltas,
+  };
 }
 function itemsCarrito() {
   return carrito.map((i) => {
@@ -228,14 +262,19 @@ function pintarCarrito() {
         </div>
       </div>`).join('');
   }
-  const total = items.reduce((s, i) => s + i.final * i.cant, 0);
-  const ahorro = items.reduce((s, i) => s + (i.precio - i.final) * i.cant, 0);
-  $('#total').textContent = fmt(total);
-  let el = document.querySelector('.ahorro');
-  if (ahorro > 0) {
-    if (!el) { el = document.createElement('p'); el.className = 'ahorro'; $('.total').after(el); }
-    el.textContent = `Ahorrás ${fmt(ahorro)} 🎉`;
-  } else if (el) el.remove();
+  const t = calcularTotales(items);
+  $('#total').textContent = fmt(t.total);
+
+  let info = '';
+  if (t.grupos > 0) {
+    info += `<p class="promo-ok">✨ Promo ${esc(textoPromo())} aplicada${t.grupos > 1 ? ` (x${t.grupos})` : ''}</p>`;
+  }
+  if (promoActiva() && t.sueltas > 0) {
+    const faltan = config.promo_cantidad - t.sueltas;
+    info += `<p class="promo-falta">Sumá ${faltan} perfume${faltan > 1 ? 's' : ''} más y aprovechá el ${esc(textoPromo())} 💜</p>`;
+  }
+  if (t.ahorro > 0) info += `<p class="ahorro">Ahorrás ${fmt(t.ahorro)} 🎉</p>`;
+  $('#carritoInfo').innerHTML = info;
   $('#comprarCarrito').disabled = !items.length;
 }
 
@@ -279,8 +318,11 @@ function comprarAhora(items) {
     const desc = i.final < i.precio ? ` (con descuento, antes ${fmt(i.precio * i.cant)})` : '';
     return `• ${i.cant} x ${i.nombre}${i.ml ? ` (${i.ml})` : ''} — ${fmt(i.final * i.cant)}${desc}`;
   });
-  const total = items.reduce((s, i) => s + i.final * i.cant, 0);
-  const texto = `Hola, quiero esto 😊\n\n${lineas.join('\n')}\n\nTotal: ${fmt(total)}\n\n¿Me confirmás disponibilidad y forma de pago?`;
+  const t = calcularTotales(items);
+  const promo = t.grupos > 0
+    ? `\nPromo ${textoPromo()} aplicada${t.grupos > 1 ? ` (x${t.grupos})` : ''}: -${fmt(t.promoAhorro)}`
+    : '';
+  const texto = `Hola, quiero esto 😊\n\n${lineas.join('\n')}\n${promo}\nTotal: ${fmt(t.total)}\n\n¿Me confirmás disponibilidad y forma de pago?`;
   window.open(`https://wa.me/${numero}?text=${encodeURIComponent(texto)}`, '_blank', 'noopener');
 }
 

@@ -66,6 +66,7 @@ textarea { resize: vertical; }
 .pill { display: inline-block; font-size: .68rem; font-weight: 700; padding: .1rem .45rem; border-radius: 999px; margin-left: .25rem; }
 .pill.dto-p { background: #ffe3ef; color: var(--rosa); }
 .pill.off { background: #eee; color: #777; }
+.pill.promo-p { background: #fff1dc; color: #c76a00; }
 
 .panel-form { background: #fff; border-radius: 24px; padding: 1.3rem; box-shadow: var(--sombra); }
 .panel-form h2 { font-family: 'Playfair Display', serif; font-size: 1.25rem; margin-top: .4rem; }

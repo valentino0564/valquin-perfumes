@@ -90,7 +90,8 @@ async function entrar() {
   }
   $('#vistaLogin').hidden = true;
   $('#vistaPanel').hidden = false;
-  await Promise.all([cargarProductos(), cargarConfig()]);
+  await cargarConfig();
+  await cargarProductos();
 }
 
 $('#btnSalir').onclick = async () => {
@@ -125,6 +126,7 @@ function pintarLista() {
         <div class="fila-nombre">${p.destacado ? '★ ' : ''}${esc(p.nombre)}</div>
         <div class="fila-meta">${esc([p.marca, p.genero, p.ml].filter(Boolean).join(' · '))}
           ${p.descuento > 0 ? `<span class="pill dto-p">-${p.descuento}%</span>` : ''}
+          ${p.en_promo !== false && config?.promo_activa ? '<span class="pill promo-p">Promo</span>' : ''}
           ${p.activo ? '' : '<span class="pill off">Oculto</span>'}</div>
       </div>
       <div class="fila-precio">${fmt(precioFinal(p))}</div>
@@ -155,6 +157,7 @@ function abrirEditor(p) {
   f.orden.value = p?.orden ?? 0;
   f.activo.checked = p?.activo ?? true;
   f.destacado.checked = p?.destacado ?? false;
+  f.en_promo.checked = p?.en_promo ?? true;
   $('#btnBorrar').hidden = !p;
   pintarFoto(p?.imagen_url);
   calcPrecio();
@@ -209,6 +212,7 @@ $('#formPerfume').onsubmit = async (e) => {
       orden: Math.round(+f.orden.value || 0),
       activo: f.activo.checked,
       destacado: f.destacado.checked,
+      en_promo: f.en_promo.checked,
     };
     const urlVieja = editando?.imagen_url || '';
     if (fotoNueva) datos.imagen_url = await subirImagen(fotoNueva, 'productos', 1200);
@@ -254,6 +258,9 @@ async function cargarConfig() {
   f.instagram.value = config.instagram || '';
   f.anuncio.value = config.anuncio || '';
   f.anuncio_activo.checked = !!config.anuncio_activo;
+  f.promo_activa.checked = !!config.promo_activa;
+  f.promo_cantidad.value = config.promo_cantidad ?? 2;
+  f.promo_precio.value = config.promo_precio ?? 40000;
   logoNuevo = null;
   logoQuitado = false;
   pintarLogo(config.logo_url);
@@ -288,6 +295,9 @@ $('#formConfig').onsubmit = async (e) => {
       instagram: f.instagram.value.trim(),
       anuncio: f.anuncio.value.trim(),
       anuncio_activo: f.anuncio_activo.checked,
+      promo_activa: f.promo_activa.checked,
+      promo_cantidad: Math.min(10, Math.max(2, Math.round(+f.promo_cantidad.value || 2))),
+      promo_precio: Math.max(1, Math.round(+f.promo_precio.value || 0)),
     };
     const logoViejo = config.logo_url || '';
     if (logoNuevo) datos.logo_url = await subirImagen(logoNuevo, 'logo', 512);
@@ -297,6 +307,7 @@ $('#formConfig').onsubmit = async (e) => {
     if ((logoNuevo || logoQuitado) && logoViejo) borrarImagen(logoViejo);
     aviso('Cambios guardados ✔');
     await cargarConfig();
+    pintarLista();
   } catch (err) {
     aviso('No se pudo guardar: ' + err.message);
   } finally {

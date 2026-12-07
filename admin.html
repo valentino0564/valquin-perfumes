@@ -69,6 +69,14 @@
         <label>Texto del anuncio<input name="anuncio" maxlength="140"></label>
         <label class="check"><input type="checkbox" name="anuncio_activo"> Mostrar el anuncio en la tienda</label>
 
+        <h2>Promo por cantidad</h2>
+        <label class="check"><input type="checkbox" name="promo_activa"> Aplicar la promo automáticamente en el carrito</label>
+        <div class="dos">
+          <label>Cantidad<input name="promo_cantidad" type="number" min="2" max="10" step="1" inputmode="numeric"></label>
+          <label>Precio total ($)<input name="promo_precio" type="number" min="1" step="1" inputmode="numeric"></label>
+        </div>
+        <small>Ej: 2 y 40000 = "2 x $40.000". En cada perfume elegís si entra en la promo. Solo se aplica cuando al cliente le conviene.</small>
+
         <h2>Logo</h2>
         <div class="logo-edit">
           <div class="logo grande" id="logoPrev"><span class="logo-letra">V</span></div>
@@ -119,6 +127,7 @@
           <div class="checks">
             <label class="check"><input type="checkbox" name="activo"> Visible en la tienda</label>
             <label class="check"><input type="checkbox" name="destacado"> Destacado</label>
+            <label class="check"><input type="checkbox" name="en_promo"> Entra en la promo</label>
           </div>
         </div>
         <button class="btn-principal" type="submit" id="btnGuardarPerfume">Guardar perfume</button>
