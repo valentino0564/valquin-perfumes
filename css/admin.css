@@ -1,0 +1,81 @@
+.admin .top { top: 0; }
+.logo.grande { width: 72px; height: 72px; margin: 0 auto; }
+.logo.grande .logo-letra { font-size: 2.2rem; }
+
+/* Login */
+.login { min-height: 100vh; display: grid; place-items: center; padding: 1.2rem; }
+.login-caja {
+  width: min(400px, 100%); background: #fff; border-radius: 28px; padding: 2rem 1.5rem;
+  box-shadow: var(--sombra); text-align: center; display: flex; flex-direction: column; gap: .8rem;
+  animation: subir .5s both;
+}
+.login-caja h1 { font-family: 'Playfair Display', serif; font-size: 1.6rem; }
+.sub { color: var(--gris); font-size: .9rem; }
+.msg { font-size: .88rem; min-height: 1.2em; color: var(--rosa); font-weight: 600; }
+.msg.ok { color: #128c4b; }
+
+/* Formularios */
+form { display: flex; flex-direction: column; gap: .8rem; text-align: left; }
+label { display: flex; flex-direction: column; gap: .3rem; font-size: .85rem; font-weight: 600; color: var(--tinta); }
+small { font-weight: 400; color: var(--gris); font-size: .75rem; }
+input, select, textarea {
+  font: inherit; font-weight: 400; font-size: 16px; padding: .75rem .9rem; border-radius: 14px;
+  border: 2px solid #ece3fa; background: #fcfaff; color: var(--tinta); width: 100%;
+  transition: border-color .2s, box-shadow .2s;
+}
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--violeta); box-shadow: 0 0 0 4px rgba(123, 47, 247, .12); }
+textarea { resize: vertical; }
+.check { flex-direction: row; align-items: center; gap: .55rem; font-weight: 500; }
+.check input { width: 20px; height: 20px; accent-color: var(--violeta); }
+.checks { display: flex; flex-direction: column; justify-content: center; gap: .5rem; }
+.dos { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
+
+.btn-principal {
+  background: var(--grad); color: #fff; font-weight: 700; padding: .85rem 1.2rem; border-radius: 16px;
+  box-shadow: 0 10px 20px -10px var(--violeta); transition: transform .15s, opacity .2s;
+}
+.btn-principal:active { transform: scale(.97); }
+.btn-principal:disabled { opacity: .55; }
+.btn-sec {
+  display: inline-flex; align-items: center; justify-content: center; padding: .6rem 1rem; border-radius: 14px;
+  background: #f5efff; color: var(--violeta); font-weight: 600; font-size: .88rem; cursor: pointer;
+}
+.link { color: var(--violeta); font-size: .85rem; text-decoration: underline; background: none; padding: .3rem; }
+.link.peligro { color: #d6336c; }
+
+/* Panel */
+.pestanas { display: flex; gap: .5rem; padding: .9rem 1rem .4rem; overflow-x: auto; }
+.tab { padding: .6rem 1rem 3rem; max-width: 900px; margin: 0 auto; }
+.barra { display: flex; gap: .6rem; margin-bottom: 1rem; flex-wrap: wrap; }
+.barra input { flex: 1; min-width: 160px; }
+
+.lista-admin { display: flex; flex-direction: column; gap: .7rem; }
+.fila {
+  display: flex; gap: .8rem; align-items: center; background: #fff; border-radius: 18px; padding: .6rem;
+  box-shadow: 0 6px 18px -12px rgba(123, 47, 247, .5); cursor: pointer; animation: subir .35s both;
+  transition: transform .15s;
+}
+.fila:active { transform: scale(.98); }
+.fila.inactivo { opacity: .55; }
+.fila-foto { width: 64px; height: 64px; border-radius: 14px; overflow: hidden; flex: none; background: linear-gradient(140deg, #ffe3f1, #ece2ff); }
+.fila-foto img { width: 100%; height: 100%; object-fit: cover; }
+.fila-info { flex: 1; min-width: 0; }
+.fila-nombre { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fila-meta { font-size: .78rem; color: var(--gris); }
+.fila-precio { text-align: right; font-weight: 700; color: var(--violeta); font-size: .95rem; }
+.pill { display: inline-block; font-size: .68rem; font-weight: 700; padding: .1rem .45rem; border-radius: 999px; margin-left: .25rem; }
+.pill.dto-p { background: #ffe3ef; color: var(--rosa); }
+.pill.off { background: #eee; color: #777; }
+
+.panel-form { background: #fff; border-radius: 24px; padding: 1.3rem; box-shadow: var(--sombra); }
+.panel-form h2 { font-family: 'Playfair Display', serif; font-size: 1.25rem; margin-top: .4rem; }
+#editor .panel-form { box-shadow: none; border-radius: 0; padding: 1.4rem 1.3rem calc(1.6rem + env(safe-area-inset-bottom)); }
+
+.foto-edit { display: flex; gap: 1rem; align-items: center; }
+.foto-prev { width: 120px; height: 120px; border-radius: 20px; overflow: hidden; flex: none; background: linear-gradient(140deg, #ffe3f1, #ece2ff); }
+.foto-prev img { width: 100%; height: 100%; object-fit: cover; }
+.foto-botones { display: flex; flex-direction: column; align-items: flex-start; gap: .4rem; }
+.logo-edit { display: flex; align-items: center; gap: 1rem; }
+.logo-edit .logo.grande { margin: 0; }
+.logo-edit > div:last-child { display: flex; flex-direction: column; align-items: flex-start; gap: .4rem; }
+.precio-calc { font-size: .85rem; color: #128c4b; font-weight: 600; margin-top: -.3rem; }
