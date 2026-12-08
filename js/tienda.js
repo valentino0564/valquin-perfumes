@@ -28,6 +28,11 @@ async function iniciar() {
   pintarCarrito();
 }
 
+// Los filtros se pegan justo debajo de la cabecera (cambia si hay anuncio)
+new ResizeObserver(([e]) => {
+  document.documentElement.style.setProperty('--alto-cabecera', `${e.target.offsetHeight}px`);
+}).observe(document.querySelector('.cabecera'));
+
 function aplicarConfig(cfg) {
   config = cfg;
   const nombre = cfg.nombre_tienda || 'Valquin Perfumes';
