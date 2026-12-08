@@ -35,7 +35,11 @@ function aplicarConfig(cfg) {
   $('#nombreTienda').textContent = nombre;
   $('#pieNombre').textContent = nombre;
   $('.logo-letra').textContent = nombre.trim().charAt(0).toUpperCase() || 'V';
-  if (cfg.logo_url) $('#logo').innerHTML = `<img src="${esc(cfg.logo_url)}" alt="${esc(nombre)}">`;
+  if (cfg.logo_url) {
+    $('#logo').innerHTML = `<img src="${esc(cfg.logo_url)}" alt="${esc(nombre)}">`;
+    const heroLogo = $('#heroLogo');
+    if (heroLogo) { heroLogo.src = cfg.logo_url; heroLogo.alt = nombre; heroLogo.hidden = false; }
+  }
 
   if (cfg.anuncio_activo && cfg.anuncio?.trim()) {
     const t = esc(cfg.anuncio.trim());
@@ -64,6 +68,9 @@ function preciosHTML(p) {
     : `<span class="precio">${fmt(p.precio)}</span>`;
 }
 
+// Descripción segura: escapa el texto y convierte **así** en negrita
+const descHTML = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+
 function pintarGrilla() {
   const lista = filtro === 'todos' ? productos : productos.filter((p) => p.genero === filtro);
   const g = $('#grilla');
@@ -86,7 +93,7 @@ function pintarGrilla() {
         ${p.marca ? `<span class="card-marca">${esc(p.marca)}</span>` : ''}
         <h3 class="card-nombre">${esc(p.nombre)}</h3>
         ${p.ml ? `<span class="card-ml">${esc(p.ml)}</span>` : ''}
-        ${p.descripcion ? `<p class="card-desc" data-accion="ver">${esc(p.descripcion)}</p>` : ''}
+        ${p.descripcion ? `<p class="card-desc" data-accion="ver">${descHTML(p.descripcion)}</p>` : ''}
         <div class="precios">${preciosHTML(p)}</div>
         <div class="card-botones">
           <button class="btn-agregar" data-accion="agregar">Agregar al carrito</button>
@@ -125,7 +132,7 @@ function abrirHoja(p) {
       ${p.marca ? `<span class="card-marca">${esc(p.marca)}</span>` : ''}
       <h3 id="hojaTitulo">${esc(p.nombre)}</h3>
       <span class="card-ml">${esc([p.genero, p.ml].filter(Boolean).join(' · '))}</span>
-      ${p.descripcion ? `<p class="card-desc">${esc(p.descripcion)}</p>` : ''}
+      ${p.descripcion ? `<p class="card-desc">${descHTML(p.descripcion)}</p>` : ''}
       <div class="precios">${preciosHTML(p)}</div>
       ${promoActiva() && p.en_promo !== false ? `<p class="promo-falta">Entra en la promo ${esc(textoPromo())} ✨</p>` : ''}
       <div class="hoja-botones">

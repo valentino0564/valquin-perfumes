@@ -1,0 +1,127 @@
+/* Tema "Dorado Valquin": combina con el logo (dorado metálico sobre papel crema).
+   Se carga después de style.css y solo pisa colores, tipografías y detalles. */
+:root {
+  --oro: #b8893b;
+  --oro-osc: #8c6526;
+  --oro-claro: #e6cc93;
+  --crema: #faf6ee;
+  --rosa-antiguo: #b0675d;
+  --rosa: var(--rosa-antiguo);
+  --violeta: var(--oro-osc);
+  --naranja: var(--oro);
+  --turquesa: var(--oro-claro);
+  --tinta: #33261a;
+  --gris: #7d6c5a;
+  --fondo: var(--crema);
+  --grad: linear-gradient(120deg, #7e5a20 0%, #b8893b 40%, #d9b66e 55%, #a97c31 75%, #7e5a20 100%);
+  --grad-claro: linear-gradient(120deg, #f3e3bd, #e6cc93 45%, #fbf1da 60%, #dcbd7c);
+  --grad-calido: linear-gradient(90deg, #ead7a6, #fbf1d9, #d8b46c, #f6e6bf, #ead7a6);
+  --sombra: 0 12px 30px -14px rgba(126, 90, 32, .45);
+}
+
+body {
+  font-family: 'Montserrat', 'Poppins', system-ui, sans-serif;
+  background:
+    radial-gradient(800px 420px at 110% -5%, #f3e3c0 0%, transparent 60%),
+    radial-gradient(700px 480px at -25% 35%, #f6e6df 0%, transparent 60%),
+    var(--fondo);
+}
+
+/* Barra de anuncio: banda dorada con brillo que recorre */
+.anuncio { color: #3b2b14; text-shadow: none; position: relative; }
+.anuncio-track span { text-shadow: 0 1px 0 rgba(255, 255, 255, .5); letter-spacing: .04em; }
+.anuncio::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, .7) 50%, transparent 70%);
+  transform: translateX(-100%); animation: destello 4.5s ease-in-out infinite;
+}
+@keyframes destello { 60%, 100% { transform: translateX(100%); } }
+
+/* Encabezado */
+.top { background: rgba(250, 246, 238, .85); border-bottom-color: rgba(184, 137, 59, .2); }
+.logo { background: #f4ecdc; box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px var(--oro-claro), 0 8px 18px -8px rgba(126, 90, 32, .6); }
+/* En el círculo se muestra solo el monograma del logo (la parte de arriba, al centro) */
+.logo img { object-fit: cover; mix-blend-mode: multiply; transform-origin: 50% 36%; transform: translateY(14%) scale(2.4); }
+/* En el panel admin, la vista previa del logo se muestra completa */
+.logo.grande { border-radius: 18px; width: 150px; height: 82px; }
+.logo.grande img { object-fit: contain; transform: none; }
+.login-caja .logo.grande { width: 72px; height: 72px; border-radius: 50%; }
+.logo-letra, .marca-nombre { font-family: 'Cinzel', 'Playfair Display', serif; }
+.logo-letra { color: #fff; }
+.logo:not(:has(img)) { background: var(--grad); }
+.marca-nombre {
+  font-weight: 700; letter-spacing: .08em; font-size: 1.12rem;
+  background: var(--grad); background-size: 200% 100%;
+  -webkit-background-clip: text; background-clip: text; animation: fluir 7s linear infinite;
+}
+.btn-carrito { background: var(--grad); background-size: 200% 100%; }
+.badge { background: var(--rosa-antiguo); }
+
+/* Hero con el logo grande */
+.hero { padding-top: 1.4rem; }
+.hero-logo {
+  display: block; width: min(300px, 80vw); margin: -.6rem auto -.2rem; mix-blend-mode: multiply;
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 100%);
+  mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 100%);
+  animation: subir .8s both, respirar 6s 1s ease-in-out infinite;
+}
+.hero-logo[hidden] { display: none; }
+@keyframes respirar { 50% { transform: scale(1.025); } }
+.hero-pre { color: var(--oro); letter-spacing: .3em; font-size: .78rem; }
+.hero h1 { font-family: 'Cormorant Garamond', 'Playfair Display', serif; font-weight: 600; font-size: clamp(2.3rem, 10vw, 3.8rem); }
+.grad { font-style: italic; background: var(--grad); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; }
+.b1 { background: #e6cc93; opacity: .35; }
+.b2 { background: #f1d6cf; opacity: .5; }
+.b3 { background: #d9b66e; opacity: .22; }
+
+/* Filtros */
+.filtros { background: linear-gradient(rgba(250, 246, 238, .92) 70%, rgba(250, 246, 238, 0)); }
+.chip { color: var(--oro-osc); border-color: rgba(184, 137, 59, .3); background: #fffdf8; letter-spacing: .02em; }
+.chip.activo { background: var(--grad); background-size: 200% 100%; color: #fff; box-shadow: 0 8px 18px -8px rgba(126, 90, 32, .7); }
+
+/* Tarjetas */
+.card { border: 1px solid #efe3c9; }
+.card-foto, .item-foto, .hoja-foto, .volador, .fila-foto, .foto-prev { background: linear-gradient(140deg, #f7efe0, #efe2c8); }
+.sin-foto { color: var(--oro); }
+.etiqueta { background: rgba(51, 38, 26, .55); }
+.dto { background: linear-gradient(135deg, #c98478, var(--rosa-antiguo)); box-shadow: 0 6px 14px -6px var(--rosa-antiguo); }
+.destacado-tag { background: #fffaf0; color: var(--oro-osc); border: 1px solid var(--oro-claro); }
+.promo-tag { background: var(--grad); background-size: 200% 100%; box-shadow: 0 6px 14px -6px rgba(126, 90, 32, .8); }
+.card-marca { color: var(--oro); }
+.card-nombre { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-weight: 700; }
+.precio { color: var(--oro-osc); }
+.precio-viejo { color: #b9a78d; }
+
+/* Botones con brillo dorado */
+.btn-agregar, .btn-principal {
+  position: relative; overflow: hidden; background: var(--grad); background-size: 200% 100%;
+  box-shadow: 0 8px 18px -8px rgba(126, 90, 32, .75); letter-spacing: .02em;
+}
+.btn-agregar::after, .btn-principal::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(100deg, transparent 35%, rgba(255, 255, 255, .45) 50%, transparent 65%);
+  transform: translateX(-120%); animation: destello 5s ease-in-out infinite;
+}
+.btn-ya { background: #f7eedb; color: var(--oro-osc); border: 1px solid #ead8b0; }
+
+/* Carrito y detalle */
+.carrito-cab h2, .hoja-info h3 { font-family: 'Cormorant Garamond', serif; font-weight: 700; }
+.carrito-cab, .carrito-pie { border-color: #f1e7d3; }
+.cerrar, .cantidad button { background: #f7eedb; color: var(--oro-osc); }
+.total strong { color: var(--oro-osc); }
+.cantidad .quitar { color: #b9a78d; }
+.promo-ok { background: var(--grad); background-size: 200% 100%; }
+.promo-falta { background: #f7eedb; color: var(--oro-osc); }
+.carrito-vacio svg { color: #ead8b0; }
+.pie p { font-family: 'Cinzel', serif; letter-spacing: .1em; }
+.pie-insta { color: var(--oro); }
+.toast { background: #33261a; }
+
+/* Panel admin */
+.login-caja h1, .panel-form h2 { font-family: 'Cormorant Garamond', serif; font-weight: 700; }
+input:focus, select:focus, textarea:focus { border-color: var(--oro); box-shadow: 0 0 0 4px rgba(184, 137, 59, .15); }
+input, select, textarea { border-color: #efe3c9; background: #fffdf8; }
+.check input { accent-color: var(--oro); }
+.btn-sec { background: #f7eedb; color: var(--oro-osc); }
+.link { color: var(--oro-osc); }
+.pill.promo-p { background: #f7eedb; color: var(--oro-osc); }
