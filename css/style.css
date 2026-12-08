@@ -47,8 +47,10 @@ img { display: block; max-width: 100%; }
 @keyframes fluir { to { background-position: 300% 0; } }
 
 /* ---------- Encabezado ---------- */
+/* Contenedor fijo: anuncio + encabezado siempre visibles al deslizar */
+.cabecera { position: sticky; top: 0; z-index: 30; }
 .top {
-  position: sticky; top: 0; z-index: 30;
+  position: relative;
   display: flex; align-items: center; justify-content: space-between;
   padding: .7rem 1rem;
   background: rgba(255, 245, 251, .82);
