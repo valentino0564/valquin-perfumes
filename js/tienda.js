@@ -1,4 +1,5 @@
 import { sb, fmt, precioFinal, esc, FRASCO_SVG } from './config.js';
+import { iniciarAsesor } from './asesor.js';
 
 const $ = (s) => document.querySelector(s);
 const CLAVE_CARRITO = 'valquin-carrito';
@@ -349,4 +350,11 @@ function aviso(msg) {
 }
 
 pintarCarrito();
-iniciar();
+const cargaCatalogo = iniciar();
+
+// Asesor de perfumes: usa el mismo catálogo ya cargado y abre la ficha existente
+iniciarAsesor({
+  obtenerProductos: () => productos,
+  catalogoListo: () => cargaCatalogo,
+  verProducto: abrirHoja,
+});

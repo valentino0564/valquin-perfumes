@@ -11,6 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@600;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/tema-dorado.css">
+  <link rel="stylesheet" href="css/asesor.css">
 </head>
 <body>
   <div class="cabecera">
@@ -36,6 +37,22 @@
     <p class="hero-pre">Fragancias que enamoran</p>
     <h1>Encontrá tu <span class="grad">aroma</span></h1>
     <p class="hero-sub">Elegí, sumá al carrito y pedí directo por WhatsApp.</p>
+  </section>
+
+  <!-- Asesor de perfumes -->
+  <section class="asesor-promo" aria-labelledby="asesorPromoTitulo">
+    <div class="asesor-promo-caja">
+      <div class="asesor-promo-deco" aria-hidden="true">
+        <span class="chispa c1">✦</span><span class="chispa c2">✧</span><span class="chispa c3">✦</span>
+        <svg class="asesor-promo-frasco" viewBox="0 0 64 64"><rect x="26" y="6" width="12" height="8" rx="2" fill="currentColor" opacity=".55"/><rect x="29" y="14" width="6" height="6" fill="currentColor" opacity=".4"/><rect x="14" y="20" width="36" height="38" rx="9" fill="currentColor" opacity=".9"/><rect x="21" y="30" width="22" height="14" rx="3" fill="#fff" opacity=".55"/></svg>
+      </div>
+      <div class="asesor-promo-texto">
+        <span class="asesor-promo-pre">Asesor personal</span>
+        <h2 id="asesorPromoTitulo">¿No sabés qué perfume elegir?</h2>
+        <p>Respondé unas preguntas y encontrá el perfume ideal para vos</p>
+        <button class="btn-principal asesor-promo-btn" data-abrir-asesor>Encontrar mi perfume ideal <span aria-hidden="true">→</span></button>
+      </div>
+    </div>
   </section>
 
   <nav class="filtros" id="filtros" aria-label="Filtrar por tipo">
@@ -77,6 +94,21 @@
     <div class="hoja-caja" role="dialog" aria-modal="true" aria-labelledby="hojaTitulo">
       <button class="cerrar hoja-cerrar" id="cerrarHoja" aria-label="Cerrar">×</button>
       <div id="hojaContenido"></div>
+    </div>
+  </div>
+
+  <!-- Cuestionario del asesor -->
+  <div class="asesor" id="asesor" hidden>
+    <div class="asesor-caja" role="dialog" aria-modal="true" aria-label="Asesor de perfumes">
+      <div class="asesor-cab">
+        <div class="asesor-cab-fila">
+          <span class="asesor-paso" id="asesorPaso">Pregunta 1 de 6</span>
+          <button class="cerrar" id="asesorCerrar" aria-label="Cerrar asesor">×</button>
+        </div>
+        <div class="asesor-progreso" aria-hidden="true"><div class="asesor-barra" id="asesorBarra"></div></div>
+        <div class="asesor-puntos" id="asesorPuntos" aria-hidden="true"></div>
+      </div>
+      <div class="asesor-cuerpo" id="asesorCuerpo" aria-live="polite"></div>
     </div>
   </div>
 
