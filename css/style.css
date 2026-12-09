@@ -273,6 +273,16 @@ img { display: block; max-width: 100%; }
 .pie { text-align: center; padding: 2rem 1rem 3rem; color: var(--gris); font-size: .85rem; }
 .pie p { font-family: 'Playfair Display', serif; font-weight: 800; font-size: 1.1rem; color: var(--tinta); }
 .pie-insta { display: inline-block; margin-top: .5rem; color: var(--rosa); font-weight: 600; }
+.pie-links { display: flex; flex-wrap: wrap; justify-content: center; gap: .35rem 1rem; margin: 1.1rem auto 0; max-width: 520px; }
+.pie-links a { color: var(--gris); font-size: .82rem; text-decoration: none; border-bottom: 1px solid transparent; transition: color .2s, border-color .2s; }
+.pie-links a:hover { color: var(--violeta); border-color: currentColor; }
+.pie-arrep {
+  display: inline-block; margin-top: 1rem; padding: .55rem 1.1rem; border-radius: 999px; text-decoration: none;
+  font-weight: 700; font-size: .85rem; color: var(--violeta); background: #fff; border: 1.5px solid var(--turquesa);
+  transition: transform .15s;
+}
+.pie-arrep:active { transform: scale(.95); }
+.pie-aviso { font-family: inherit !important; font-weight: 400 !important; font-size: .74rem !important; color: var(--gris) !important; letter-spacing: normal !important; max-width: 420px; margin: 1rem auto 0; line-height: 1.45; }
 .toast {
   position: fixed; left: 50%; bottom: calc(1.2rem + env(safe-area-inset-bottom)); z-index: 120;
   transform: translate(-50%, 150%); background: var(--tinta); color: #fff; padding: .75rem 1.2rem;
